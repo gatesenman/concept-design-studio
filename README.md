@@ -28,7 +28,10 @@ npm test             # Playwright（Linux 可用 xvfb-run -a npm test）
 ```
 ## 文档
 
-- [源码 README](README.original.md)
+
+## 贡献
+
+欢迎通过 Issue 和 Pull Request 参与，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。参与时请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 ## 许可证
 
@@ -68,9 +71,11 @@ npm test             # Playwright (on Linux: xvfb-run -a npm test)
 ```
 ## Documentation
 
-- [源码 README](README.original.md)
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately via [SECURITY.md](SECURITY.md). This project follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License
 
 `package.json` declares MIT. There is no LICENSE file at the repository root.
-
