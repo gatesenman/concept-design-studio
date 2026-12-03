@@ -19,7 +19,7 @@ function unzipEntry(buf, name) {
   }
   throw new Error('docx 中未找到正文 word/document.xml');
 }
-const unxml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const unxml = s => s.replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 function docxText(buf) {
   const xml = unzipEntry(buf, 'word/document.xml').toString('utf8');
   return unxml(xml.replace(/<w:tab\/>/g, '\t').replace(/<\/w:p>/g, '\n').replace(/<w:br\/>/g, '\n').replace(/<[^>]+>/g, '')).replace(/\n{3,}/g, '\n\n').trim();
@@ -54,4 +54,4 @@ function extractText(file) {
   if (ext === '.pdf') { const t = pdfText(buf); if (!t) throw new Error('未能从 PDF 提取文字（可能为扫描件或使用了嵌入字体），请另存为 txt/docx 后导入'); return t; }
   return buf.toString('utf8');
 }
-module.exports = { extractText, docxText, pdfText, pdfStr };
+module.exports = { extractText, docxText, pdfText, pdfStr, unxml };
