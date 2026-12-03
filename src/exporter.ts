@@ -1,4 +1,4 @@
-import { Project } from './types';
+import type { Project } from './types';
 
 export function weighted(p: Project) {
   const tw = p.criteria.reduce((s, c) => s + c.weight, 0) || 1;
@@ -44,6 +44,7 @@ export function mdToHtml(md: string, title: string): string {
     else if (l.trim()) out += `<p>${inline(l)}</p>`;
     i++;
   }
+  out = out.replace(/(?:<li>[\s\S]*?<\/li>)+/g, (block) => `<ul>${block}</ul>`);
   const footer=`<footer>由「软件概念设计工作台」导出 · ${new Date().toLocaleString('zh-CN',{hour12:false})}</footer>`;
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>
 @page{margin:18mm 16mm}body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:#1f2937;font-size:11.5px;line-height:1.65;padding:4px}
