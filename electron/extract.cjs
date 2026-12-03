@@ -25,7 +25,7 @@ function docxText(buf) {
   return unxml(xml.replace(/<w:tab\/>/g, '\t').replace(/<\/w:p>/g, '\n').replace(/<w:br\/>/g, '\n').replace(/<[^>]+>/g, '')).replace(/\n{3,}/g, '\n\n').trim();
 }
 function pdfStr(s) { // literal string (...) with escapes
-  return s.replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, (_, c) => ({ n: '\n', r: '', t: '\t', b: '', f: '', '(': '(', ')': ')', '\\': '\\' }[c] ?? String.fromCharCode(parseInt(c, 8))));
+  return s.replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, (_, c) => ({ n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', '(': '(', ')': ')', '\\': '\\' }[c] ?? String.fromCharCode(parseInt(c, 8))));
 }
 function pdfText(buf) {
   const bin = buf.toString('latin1'); const out = [];
@@ -54,4 +54,4 @@ function extractText(file) {
   if (ext === '.pdf') { const t = pdfText(buf); if (!t) throw new Error('未能从 PDF 提取文字（可能为扫描件或使用了嵌入字体），请另存为 txt/docx 后导入'); return t; }
   return buf.toString('utf8');
 }
-module.exports = { extractText, docxText, pdfText };
+module.exports = { extractText, docxText, pdfText, pdfStr };
