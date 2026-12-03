@@ -12,6 +12,10 @@ Concept Design Studio ist eine Electron-Desktop-App für die Softwaregestaltung 
 
 *Übersicht und Konzeptbriefing für das Ontologie-Modellierungssystem*
 
+![Persona-Kapitel: Zhou Minhua und Li Zhenyu](docs/screenshots/02-personas.png)
+
+*Persona-Kapitel: Zhou Minhua und Li Zhenyu*
+
 ## Funktionen
 
 - Electron-Desktop-App mit React, Vite, TypeScript und Mermaid-Diagrammen.
