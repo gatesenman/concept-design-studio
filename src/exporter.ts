@@ -4,7 +4,8 @@ export function weighted(p: Project) {
   const tw = p.criteria.reduce((s, c) => s + c.weight, 0) || 1;
   return p.options.map(o => ({ o, score: p.criteria.reduce((s, c) => s + (o.scores[c.id] ?? 0) * c.weight, 0) / tw }));
 }
-const tbl = (head: string[], rows: (string | number)[][]) => `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` + rows.map(r => `| ${r.map(x => String(x ?? '').replace(/\n/g, '<br>').replace(/\|/g, '\\|')).join(' | ')} |`).join('\n') + '\n';
+const cell = (x: string | number) => String(x ?? '').replace(/\n/g, '<br>').replace(/\|/g, '\\|');
+const tbl = (head: string[], rows: (string | number)[][]) => `| ${head.map(cell).join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` + rows.map(r => `| ${r.map(cell).join(' | ')} |`).join('\n') + '\n';
 
 export function toMarkdown(p: Project): string {
   const v = p.vision; const fname = (id: string) => p.features.find(f => f.id === id)?.name || '-';
