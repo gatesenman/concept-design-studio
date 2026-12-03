@@ -12,6 +12,10 @@ Concept Design Studio는 구상 단계 소프트웨어 설계를 위한 Electron
 
 *개요 대시보드와 온톨로지 모델링 시스템 개념 설계서*
 
+![사용자 페르소나: 저우민화와 리전위](docs/screenshots/02-personas.png)
+
+*사용자 페르소나: 저우민화와 리전위*
+
 ## 기능
 
 - Electron 데스크톱 앱. React, Vite, TypeScript, Mermaid 다이어그램을 사용합니다.

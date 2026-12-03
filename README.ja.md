@@ -12,6 +12,10 @@ Concept Design Studio は構想段階のソフトウェア設計向け Electron 
 
 *概要ダッシュボードと本体モデリングシステムのコンセプト設計書*
 
+![ユーザーペルソナ：周敏華と李振宇](docs/screenshots/02-personas.png)
+
+*ユーザーペルソナ：周敏華と李振宇*
+
 ## 機能
 
 - Electron デスクトップアプリ。React、Vite、TypeScript、Mermaid 図を使います。

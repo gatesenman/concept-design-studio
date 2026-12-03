@@ -12,6 +12,10 @@ O Concept Design Studio é uma aplicação de ambiente de trabalho Electron para
 
 *Visão geral e brief de design conceptual do sistema de modelação de ontologias*
 
+![Capítulo de personas: Zhou Minhua e Li Zhenyu](docs/screenshots/02-personas.png)
+
+*Capítulo de personas: Zhou Minhua e Li Zhenyu*
+
 ## Funcionalidades
 
 - Aplicação de ambiente de trabalho Electron com React, Vite, TypeScript e diagramas Mermaid.
