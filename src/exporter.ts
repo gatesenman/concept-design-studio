@@ -1,10 +1,11 @@
-import { Project } from './types';
+import type { Project } from './types';
 
 export function weighted(p: Project) {
   const tw = p.criteria.reduce((s, c) => s + c.weight, 0) || 1;
   return p.options.map(o => ({ o, score: p.criteria.reduce((s, c) => s + (o.scores[c.id] ?? 0) * c.weight, 0) / tw }));
 }
-const tbl = (head: string[], rows: (string | number)[][]) => `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` + rows.map(r => `| ${r.map(x => String(x ?? '').replace(/\n/g, '<br>').replace(/\|/g, '\\|')).join(' | ')} |`).join('\n') + '\n';
+const cell = (x: string | number) => String(x ?? '').replace(/\n/g, '<br>').replace(/\|/g, '\\|');
+const tbl = (head: string[], rows: (string | number)[][]) => `| ${head.map(cell).join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` + rows.map(r => `| ${r.map(cell).join(' | ')} |`).join('\n') + '\n';
 
 export function toMarkdown(p: Project): string {
   const v = p.vision; const fname = (id: string) => p.features.find(f => f.id === id)?.name || '-';
@@ -44,6 +45,7 @@ export function mdToHtml(md: string, title: string): string {
     else if (l.trim()) out += `<p>${inline(l)}</p>`;
     i++;
   }
+  out = out.replace(/(?:<li>[\s\S]*?<\/li>)+/g, (block) => `<ul>${block}</ul>`);
   const footer=`<footer>由「软件概念设计工作台」导出 · ${new Date().toLocaleString('zh-CN',{hour12:false})}</footer>`;
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>
 @page{margin:18mm 16mm}body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:#1f2937;font-size:11.5px;line-height:1.65;padding:4px}

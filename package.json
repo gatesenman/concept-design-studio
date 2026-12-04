@@ -11,6 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "start": "electron .",
     "test": "playwright test",
+    "test:node": "node --import ./tests/node/register.mjs --test tests/node/*.node-test.mjs",
     "dist:win": "npm run build && electron-builder --win nsis --x64"
   },
   "build": {
