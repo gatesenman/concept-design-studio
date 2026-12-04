@@ -16,6 +16,10 @@ ConceptDesignStudio 是用於軟體概念階段設計的 Electron 桌面應用�
 
 *使用者畫像：周敏華與李振宇*
 
+![使用者旅程：從業務語義到發布本體——周敏華的零程式碼領域本體建模之旅](docs/screenshots/03-user-journey.png)
+
+*使用者旅程：從業務語義到發布本體——周敏華的零程式碼領域本體建模之旅*
+
 ## 功能特色
 
 - Electron 桌面應用，使用 React、Vite、TypeScript 和 Mermaid 圖。

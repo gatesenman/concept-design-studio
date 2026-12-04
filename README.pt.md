@@ -16,6 +16,10 @@ O Concept Design Studio é uma aplicação de ambiente de trabalho Electron para
 
 *Capítulo de personas: Zhou Minhua e Li Zhenyu*
 
+![Jornada do utilizador: da semântica de negócio à publicação da ontologia (modelação sem código de Zhou Minhua)](docs/screenshots/03-user-journey.png)
+
+*Jornada do utilizador: da semântica de negócio à publicação da ontologia (modelação sem código de Zhou Minhua)*
+
 ## Funcionalidades
 
 - Aplicação de ambiente de trabalho Electron com React, Vite, TypeScript e diagramas Mermaid.
