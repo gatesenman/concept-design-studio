@@ -16,6 +16,10 @@ Concept Design Studio est une application bureau Electron pour la conception log
 
 *Chapitre personas : Zhou Minhua et Li Zhenyu*
 
+![Parcours utilisateur : de la sémantique métier à la publication de l’ontologie (modélisation sans code de Zhou Minhua)](docs/screenshots/03-user-journey.png)
+
+*Parcours utilisateur : de la sémantique métier à la publication de l’ontologie (modélisation sans code de Zhou Minhua)*
+
 ## Fonctionnalités
 
 - Application bureau Electron avec React, Vite, TypeScript et des diagrammes Mermaid.

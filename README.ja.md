@@ -16,6 +16,10 @@ Concept Design Studio は構想段階のソフトウェア設計向け Electron 
 
 *ユーザーペルソナ：周敏華と李振宇*
 
+![ユーザージャーニー：業務セマンティクスからオントロジー公開まで（周敏華のノーコード領域オントロジーモデリング）](docs/screenshots/03-user-journey.png)
+
+*ユーザージャーニー：業務セマンティクスからオントロジー公開まで（周敏華のノーコード領域オントロジーモデリング）*
+
 ## 機能
 
 - Electron デスクトップアプリ。React、Vite、TypeScript、Mermaid 図を使います。
